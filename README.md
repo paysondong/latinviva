@@ -4,7 +4,29 @@
 Practise Latin in your own AI tool through short conversations, grammar explanations and vocabulary review.
 
 
-This repository contains learning skills, bundled references, and usage and validation documentation. Website, App and business backend source code are maintained separately.
+**[Try the reading room in your browser →](https://paysondong.github.io/latin.html)** · [See the grammar lesson](skills/latin-grammar/references/analysis-guide.md) · [Check the exercises](#local-validation)
+
+## Does *puellae* always mean “girls”?
+
+A librarian holds out a book and says *Puellae librum do.* Who gets it?
+
+<details>
+<summary>Try a clue</summary>
+
+The verb *do* means “I give”. The word *librum* tells us what changes hands. Imagine one girl waiting at the desk.
+
+</details>
+
+<details>
+<summary>Check the reading</summary>
+
+“I give a book to the girl.” In this scene *puellae* is the recipient, a dative singular. Change the scene to a group reading together and the same spelling appears in *Puellae libros legunt*, “The girls are reading books.” Now *puellae* is the plural subject.
+
+The first sentence can also mean “I give the girl’s book” in a different context. A good practice partner should ask what the speaker means before marking an answer wrong.
+
+</details>
+
+The browser exercise uses fixed, authored examples. It runs without a model or an account. The three skills below are separate teaching instructions for an AI tool. The website, App and business backend have separate source code.
 
 
 **Status: all three skills are drafts. There are no formal releases yet; compatibility with host tools and teaching behaviour still need validation.**
@@ -37,6 +59,16 @@ The skills are still drafts. My next step is to try them in real practice sessio
 | latin-grammar | Understand forms, syntax and translations; explore ambiguity and practise a specific point | [Skill instructions](skills/latin-grammar/SKILL.md) |
 | latin-vocabulary | Practise a defined word set while tracking independent recall, hints and revealed answers separately | [Skill instructions](skills/latin-vocabulary/SKILL.md) |
 
+
+## What changed in this draft
+
+| Problem | Teaching change | A useful check |
+| --- | --- | --- |
+| A correct reply can sound different from the sample | [Change the speaker or listener](skills/latin-conversation/references/teaching-guide.md) | Can several people read one book together? |
+| A single ending can fit different scenes | [Compare four readings](skills/latin-grammar/references/analysis-guide.md) | Can a learner point to a clue outside the word? |
+| A second try can hide a first mistake | [Keep review separate](skills/latin-vocabulary/references/starter-words.md) | Does revealing an answer change the independent count? |
+
+These changes were prepared with AI assistance. The checks below cover the written materials. A learner trial and independent review are still ahead.
 
 ## Usage
 
@@ -84,8 +116,9 @@ Requires Python 3.9 or newer. No third-party packages, model calls or network ac
 
 ```bash
 python3 scripts/validate.py
+python3 scripts/test_lessons.py
 ```
 
 
-Checks skill directories, frontmatter, bundled references, the catalog and documentation links. Passing structural checks does not establish that model behaviour has been validated.
+The first command checks package structure, the catalog and documentation links. The second checks the authored sentence pairs, speaker changes, word set and scoring categories. Run the [evaluation scenarios](docs/skill-evaluation.md) in a target AI tool to test its actual replies.
 
